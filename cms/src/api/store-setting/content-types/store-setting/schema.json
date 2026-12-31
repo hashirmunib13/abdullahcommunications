@@ -1,0 +1,50 @@
+{
+  "kind": "singleType",
+  "collectionName": "store_settings",
+  "info": {
+    "singularName": "store-setting",
+    "pluralName": "store-settings",
+    "displayName": "Store Settings",
+    "description": "Shop address, contact links, delivery fees and terms"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "address": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string"
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "facebook": {
+      "type": "string"
+    },
+    "tiktok": {
+      "type": "string"
+    },
+    "mapsUrl": {
+      "type": "string"
+    },
+    "deliveryPhone": {
+      "type": "integer",
+      "default": 1000,
+      "min": 0
+    },
+    "deliveryAccessory": {
+      "type": "integer",
+      "default": 500,
+      "min": 0
+    },
+    "terms": {
+      "type": "text"
+    }
+  }
+}

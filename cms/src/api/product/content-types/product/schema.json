@@ -1,0 +1,139 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "Phones and accessories shown on the website"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "used",
+        "box",
+        "acc"
+      ],
+      "required": true,
+      "default": "used"
+    },
+    "price": {
+      "type": "integer",
+      "required": true,
+      "min": 0
+    },
+    "brand": {
+      "type": "string"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "limitedOffer": {
+      "type": "boolean",
+      "default": false
+    },
+    "ram": {
+      "type": "enumeration",
+      "enum": [
+        "gb2",
+        "gb4",
+        "gb6",
+        "gb8",
+        "gb12",
+        "gb16"
+      ]
+    },
+    "storage": {
+      "type": "enumeration",
+      "enum": [
+        "gb16",
+        "gb32",
+        "gb64",
+        "gb128",
+        "gb256",
+        "gb512",
+        "tb1",
+        "tb2"
+      ]
+    },
+    "pta": {
+      "type": "enumeration",
+      "enum": [
+        "PTA Approved",
+        "Non-PTA"
+      ]
+    },
+    "seal": {
+      "type": "enumeration",
+      "enum": [
+        "Opened",
+        "Seem Original",
+        "Company Sealed",
+        "Repacked",
+        "Company Packed"
+      ]
+    },
+    "unlock": {
+      "type": "string"
+    },
+    "battery": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "accessoryCategory": {
+      "type": "enumeration",
+      "enum": [
+        "Adapters / Chargers",
+        "Cables",
+        "Handsfree",
+        "AirPods / Earbuds",
+        "Power Banks",
+        "Other Gadgets"
+      ]
+    },
+    "origin": {
+      "type": "enumeration",
+      "enum": [
+        "Original",
+        "Copy"
+      ]
+    },
+    "quantityEnabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "stock": {
+      "type": "integer",
+      "default": 1,
+      "min": 0
+    },
+    "whatsGreat": {
+      "type": "text"
+    },
+    "thingsToNote": {
+      "type": "text"
+    },
+    "specifications": {
+      "type": "text"
+    },
+    "verdict": {
+      "type": "text"
+    }
+  }
+}
