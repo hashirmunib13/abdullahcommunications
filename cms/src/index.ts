@@ -39,11 +39,12 @@ export default {
           terms: DEFAULT_TERMS,
         },
       });
-    } else if (!settings.terms || settings.terms.startsWith('1. Orders placed on this website are requests')) {
+    } else if (!(settings as any).terms || String((settings as any).terms).startsWith('1. Orders placed on this website are requests')) {
       // Replace the old placeholder terms with the shop's full Terms (never overwrites text staff wrote).
       await strapi.documents('api::store-setting.store-setting').update({
         documentId: settings.documentId,
-        data: { terms: DEFAULT_TERMS },
+        // Cast: generated content-type typings don't exist on a fresh build server.
+        data: { terms: DEFAULT_TERMS } as any,
       });
     }
   },
