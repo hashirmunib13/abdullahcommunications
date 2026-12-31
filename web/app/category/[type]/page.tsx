@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CategoryView from '@/components/CategoryView';
 import { CATEGORY, isCategory } from '@/lib/catalog';
+import { CATEGORY_SEO } from '@/lib/seo';
 
 type Props = {
   params: Promise<{ type: string }>;
@@ -10,7 +11,16 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { type } = await params;
-  return isCategory(type) ? { title: CATEGORY[type] } : {};
+  if (!isCategory(type)) return { title: 'Not found', robots: { index: false, follow: false } };
+  const copy = CATEGORY_SEO[type];
+  const path = `/category/${type}`;
+  return {
+    title: CATEGORY[type],
+    description: copy.description,
+    keywords: copy.keywords,
+    alternates: { canonical: path },
+    openGraph: { title: CATEGORY[type], description: copy.description, url: path },
+  };
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {

@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import { getSettings } from '@/lib/strapi';
 
-export const metadata = { title: 'Terms & Conditions' };
+export const metadata: Metadata = {
+  title: 'Terms & Conditions',
+  description: 'Order, delivery and payment terms for Abdullah Communication in Lahore.',
+  alternates: { canonical: '/terms' },
+};
 
 type Block =
   | { kind: 'h'; num: string; text: string }

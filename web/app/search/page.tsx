@@ -3,7 +3,7 @@ import { ProductGrid } from '@/components/ProductCard';
 import { searchProducts } from '@/lib/catalog';
 import { getProducts } from '@/lib/strapi';
 
-export const metadata = { title: 'Search', robots: { index: false } };
+export const metadata = { title: 'Search', robots: { index: false, follow: false } };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q || '').trim();

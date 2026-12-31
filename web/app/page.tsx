@@ -1,9 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { IconBox, IconCompare, IconHeadphones, IconPhone, IconTag, IconUsed } from '@/components/Icons';
 import { ProductGrid } from '@/components/ProductCard';
 import { newestFirst } from '@/lib/catalog';
 import { getProducts } from '@/lib/strapi';
 import type { Product } from '@/lib/types';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 const TILES = [
   { href: '/category/phones', label: 'All Phones', icon: <IconPhone /> },
